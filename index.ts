@@ -124,6 +124,19 @@ coolboost.command('off')
         console.log('CoolBoost turned off.');
     });
 
+coolboost.command('toggle')
+    .description('Toggle CoolBoost on or off')
+    .action(async () => {
+        const currentStatus = await getCoolBoostStatus();
+        if (currentStatus) {
+            await ecWrite(COOL_BOOST_CONTROL, COOL_BOOST_OFF);
+            console.log('CoolBoost turned off.');
+        } else {
+            await ecWrite(COOL_BOOST_CONTROL, COOL_BOOST_ON);
+            console.log('CoolBoost turned on.');
+        }
+    });
+
 program.command('status')
     .description('Get current fan and coolboost status')
     .action(async () => {
